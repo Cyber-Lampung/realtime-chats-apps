@@ -1,0 +1,386 @@
+/* ===== ChAT PAGE CONTAINER ===== */
+.chat-page-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #fff;
+}
+
+/* ===== HEADER STYLING (WhatsApp Style) ===== */
+.header-chat {
+  background: linear-gradient(135deg, #25d366 0%, #1ba855 100%);
+  height: 70px;
+  padding: 12px 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.header-chat .box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.header-chat .box-header .left-property {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.header-chat .box-header .left-property .box-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-chat .box-header .left-property .box-profile .image-profile .image {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  object-fit: cover;
+}
+
+.header-chat .box-header .left-property .status-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.header-chat .box-header .left-property .status-profile .text-username {
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+}
+
+.header-chat .box-header .left-property .status-profile .status-online {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.header-chat .box-header .icon-left {
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  padding: 5px;
+  border-radius: 4px;
+}
+
+.header-chat .box-header .icon-left:hover {
+  opacity: 0.8;
+}
+
+.header-chat .box-header .right-property {
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 4px;
+  transition: opacity 0.2s;
+}
+
+.header-chat .box-header .right-property:hover {
+  opacity: 0.8;
+}
+
+/* ===== CHAT MESSAGES AREA ===== */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  background: #f5f5f5;
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+.container-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Empty Chat State */
+.empty-chat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #999;
+  font-size: 14px;
+}
+
+/* Message Wrapper */
+.message-wrapper {
+  display: flex;
+  margin-bottom: 8px;
+}
+
+.message-wrapper.sent {
+  justify-content: flex-end;
+}
+
+.message-wrapper.received {
+  justify-content: flex-start;
+}
+
+/* Message Bubble */
+.message-bubble {
+  max-width: 70%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  word-wrap: break-word;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.message-bubble.sent-bubble {
+  background: #25d366;
+  color: white;
+}
+
+.message-bubble.received-bubble {
+  background: white;
+  color: #1f2329;
+  border: 1px solid #e0e0e0;
+}
+
+.message-text {
+  font-size: 14px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.message-time {
+  font-size: 11px;
+  opacity: 0.7;
+  align-self: flex-end;
+  margin-top: 2px;
+}
+
+.message-wrapper.sent-bubble .message-time {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.message-wrapper.received-bubble .message-time {
+  color: #999;
+}
+
+/* ===== INPUT AREA (WhatsApp Style) ===== */
+.container-input {
+  padding: 12px 16px;
+  background: #f5f5f5;
+  border-top: 1px solid #e0e0e0;
+  flex-shrink: 0;
+}
+
+.box-input {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  background: white;
+  border-radius: 24px;
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  transition: all 0.2s ease;
+}
+
+.box-input:focus-within {
+  border-color: #25d366;
+  box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.1);
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.icon-button:hover {
+  background: rgba(37, 211, 102, 0.1);
+}
+
+.icon-action {
+  font-size: 20px;
+  color: #25d366;
+}
+
+.input-box {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px 12px;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  resize: none;
+  max-height: 80px;
+  background: transparent;
+  color: #1f2329;
+}
+
+.input-box::placeholder {
+  color: #999;
+}
+
+.icon-send {
+  font-size: 18px;
+  color: #25d366;
+}
+
+.send-button {
+  animation: pulse 0.3s ease-out;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.not-found-kontak {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  justify-content: center;
+  margin-top: 150px;
+}
+
+.not-found-kontak .icon-not-found {
+  font-size: 30px;
+}
+
+.box-kontak .icon-add-person {
+  position: absolute;
+  bottom: 30px;
+  font-size: 30px;
+  border: solid 2px white;
+  background-color: white;
+  color: black;
+  border-radius: 100%;
+  padding: 7px;
+  right: 20px;
+}
+
+.container-kontak {
+  margin: auto;
+  /* align-items: center; */
+}
+
+.container-kontak .header-kontak {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 90%;
+  margin: auto;
+}
+
+.container-kontak .header-kontak .header-left {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.container-kontak .header-kontak .header-right .icon-header-right {
+  font-size: 20px;
+  margin-top: 10px;
+}
+
+.container-kontak .header-kontak .icon-back {
+  font-size: 20px;
+}
+
+.container-kontak .title-kontak {
+  font-size: 20px;
+}
+
+.form-kontak {
+  width: 90%;
+  margin: auto;
+  margin-top: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.input-username-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-username-box .text-username {
+  font-size: 17px;
+  color: white;
+  font-width: 700;
+}
+
+.input-username {
+  width: 90%;
+  margin-top: 8px;
+  padding: 9px;
+  font-size: 15px;
+  border-radius: 10px;
+  border: solid 2px white;
+  outline: none;
+  font-weight: 500;
+}
+
+.input-identity {
+  width: 80%;
+  margin-top: 8px;
+  padding: 9px;
+  font-size: 15px;
+  border-radius: 10px;
+  border: solid 2px white;
+  outline: none;
+  font-weight: 500;
+}
+
+.box-btn {
+  display: flex;
+  justify-content: center;
+}
+
+.box-btn > button {
+  width: 60%;
+  padding: 8px;
+  color: white;
+  font-weight: bold;
+  border-radius: 10px;
+  border: none;
+  font-size: 15px;
+  background-color: rgb(42, 42, 157);
+}

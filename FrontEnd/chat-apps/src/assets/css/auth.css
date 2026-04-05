@@ -1,0 +1,94 @@
+body {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.container-form {
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+  margin-top: 50px;
+}
+
+.container-form .box-icon {
+  text-align: center;
+  font-size: 40px;
+}
+
+.container-form .box-title {
+  text-align: center;
+  padding-top: 10px;
+}
+
+.container-form .box-title .title {
+  font-size: 25px;
+}
+
+.container-form .box-input-form {
+  width: 90%;
+  margin: auto;
+  margin-top: 100px;
+}
+
+.container-form .list-input {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.container-form .box-input-form .list-input .input-email {
+  padding: 14px;
+  outline: none;
+  font-weight: 600;
+  color: white;
+  width: 90%;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  text-autospace: 10px;
+}
+
+.container-form .box-input-form .list-input .input-username {
+  padding: 14px;
+  outline: none;
+  font-weight: 600;
+  color: white;
+  width: 85%;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  text-autospace: 10px;
+}
+
+.container-form .box-button {
+  display: flex;
+  margin-top: 20px;
+  justify-content: center;
+}
+
+.container-form .box-button .btn {
+  padding: 10px;
+  width: 50%;
+  border-radius: 10px;
+  border: none;
+  color: black;
+  background: white;
+  font-weight: 600;
+  font-family: sans-serif;
+}
+
+.container-form .box-akun {
+  display: flex;
+  gap: 6px;
+  color: white;
+  font-size: 15px;
+  width: 90%;
+  margin: auto;
+  margin-top: 15px;
+}
+
+.container-form .box-akun .link {
+  text-decoration: none;
+  color: white;
+}
